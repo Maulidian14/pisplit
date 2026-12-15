@@ -57,7 +57,7 @@ export default {
       const db = await loadDb(env);
       const body = req.method === "POST" ? await req.json().catch(() => ({})) : {};
       if (p === "/health") return send(200, { ok: true, app: "PiSplit", sandbox, piApiKeyConfigured: Boolean(env.PI_API_KEY), bills: db.bills.length, time: new Date().toISOString() });
-      if (p === "/validation.txt") return send(200, env.PI_VALIDATION_KEY || "REPLACE_WITH_PI_VALIDATION_KEY_FROM_DEVCONSOLE", "text/plain; charset=utf-8");
+      if (p === "/validation.txt" || p === "/validation-key.txt") return send(200, env.PI_VALIDATION_KEY || "REPLACE_WITH_PI_VALIDATION_KEY_FROM_DEVCONSOLE", "text/plain; charset=utf-8");
       if (p === "/privacy") return send(200, PRIVACY, "text/html; charset=utf-8");
       if (p === "/terms") return send(200, TERMS, "text/html; charset=utf-8");
       if (p === "/api/config") return send(200, { sandbox, sdkVersion: "2.0" });

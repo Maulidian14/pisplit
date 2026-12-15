@@ -6,9 +6,8 @@ workers_dev = true
 [vars]
 PI_SANDBOX = "true"
 ALLOW_PREVIEW_API = "false"
-PI_VALIDATION_KEY = "REPLACE_WITH_PI_VALIDATION_KEY_FROM_DEVCONSOLE"
-PI_API_KEY = ""
-# PI_API_KEY real value: set as a secret, never commit it:
+PI_VALIDATION_KEY = "2485da9e231f82d27924896623f297a727625d24b3a7452cc654b2ff2b2eb035f739cace31152121a5ce9139023e18b6e1dcb117b937b9239887790899807411"
+# PI_API_KEY: set as a secret, never commit it:
 #   npx wrangler secret put PI_API_KEY
 
 [[kv_namespaces]]
