@@ -1,0 +1,31 @@
+:root{--purple:#6d28d9;--purple2:#8b5cf6;--ink:#171321;--muted:#6b6478;--bg:#f7f5fc;--card:#fff;--line:#e7e1f5;--green:#15803d;--amber:#b45309}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--purple);text-decoration:none}a:hover{text-decoration:underline}
+.topbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.brand{font-weight:800;font-size:22px;color:var(--ink);display:flex;gap:10px;align-items:center}
+.logo{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--purple2));color:#fff;font-size:22px}
+.top-actions{display:flex;gap:10px;align-items:center}
+.badge{background:#ede9fe;color:var(--purple);border:1px solid var(--line);padding:6px 10px;border-radius:999px;font-size:13px;font-weight:600}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 16px;border-radius:12px;font-weight:700;cursor:pointer}
+.btn:hover{filter:brightness(.98)}.btn-primary{background:var(--purple);border-color:var(--purple);color:#fff}.btn-block{width:100%;padding:14px}.btn:disabled{opacity:.55;cursor:not-allowed}
+.banner{margin:16px auto 0;max-width:1080px;background:#fff7ed;border:1px solid #fed7aa;color:#7c2d12;padding:14px 18px;border-radius:14px;line-height:1.5}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;z-index:9;max-width:92vw;text-align:center}
+.hidden{display:none!important}
+main{max-width:1080px;margin:0 auto;padding:28px 18px 40px}
+.hero{text-align:center;padding:26px 10px 8px}.hero h1{font-size:clamp(36px,6vw,58px);line-height:1.05;margin:0 0 14px}.hero p{color:var(--muted);font-size:18px;max-width:680px;margin:0 auto;line-height:1.6}.pi{color:var(--purple)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 8px 28px rgba(80,50,160,.06)}
+.stat-label{color:var(--muted);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.stat strong{display:block;font-size:32px;margin:8px 0 4px}.stat small,.muted,.fineprint{color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+label{display:block;font-weight:650;margin:14px 0}input,select,textarea{width:100%;margin-top:7px;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}fieldset{border:1px solid var(--line);border-radius:12px;margin:14px 0}.radio{display:inline-flex;gap:8px;align-items:center;margin:8px 14px 8px 0;font-weight:600}.radio input{width:auto;margin:0}
+.bill-list{display:grid;gap:12px}.bill{border:1px solid var(--line);border-radius:14px;padding:14px}.bill h3{margin:0 0 6px}.bill-meta{color:var(--muted);font-size:14px;line-height:1.5}
+.progress{height:9px;background:#ede9fe;border-radius:99px;overflow:hidden;margin:10px 0}.progress i{display:block;height:100%;background:var(--purple)}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:800}.pill-paid{background:#dcfce7;color:var(--green)}.pill-unpaid{background:#fef3c7;color:var(--amber)}
+.participant{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid var(--line);padding:13px 0;flex-wrap:wrap}
+.share-row{display:flex;gap:8px;margin:14px 0}.share-row input{margin:0}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+footer{max-width:1080px;margin:0 auto;padding:20px 18px 34px;display:flex;justify-content:space-between;gap:16px;color:var(--muted);flex-wrap:wrap}footer nav{display:flex;gap:18px}
+.legal{max-width:760px;line-height:1.7}
+@media(max-width:760px){.stats,.grid,.how{grid-template-columns:1fr}.topbar{padding:12px 14px}.badge{display:none}}

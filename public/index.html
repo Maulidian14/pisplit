@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PiSplit — Split bills, settle in Pi</title>
+<meta name="description" content="Create a split bill, share one link, and let everyone pay their share in Pi.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%236d28d9'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' fill='white' font-family='Arial'%3Eπ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/styles.css">
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><span class="logo">π</span> PiSplit</a>
+  <div class="top-actions">
+    <span id="modeBadge" class="badge">Connecting…</span>
+    <button id="signInBtn" class="btn btn-primary" type="button">Sign in with Pi</button>
+  </div>
+</header>
+
+<div id="previewBanner" class="banner hidden">
+  <strong>Preview Mode.</strong> You are viewing PiSplit outside Pi Browser, so Pi Sign-in and Pi payments are disabled here.
+  Open this page in <strong>Pi Browser</strong> to create real bills and pay shares in Pi. Demo bills below show the full experience.
+</div>
+<div id="toast" class="toast hidden" role="status"></div>
+
+<main>
+  <section class="hero">
+    <h1>Split the bill.<br>Settle in <span class="pi">Pi</span>.</h1>
+    <p>Create a shared bill, send one link to your group, and everyone pays their exact share with Pi — no spreadsheets, no chasing screenshots.</p>
+  </section>
+
+  <section class="stats" aria-label="Your summary">
+    <article class="card stat"><span class="stat-label">You still owe</span><strong id="statOwe">0 π</strong><small>Unpaid shares assigned to you</small></article>
+    <article class="card stat"><span class="stat-label">Settled</span><strong id="statPaid">0 π</strong><small>Shares already marked Paid</small></article>
+    <article class="card stat"><span class="stat-label">Active bills</span><strong id="statBills">0</strong><small>Groups with an open balance</small></article>
+  </section>
+
+  <section class="grid">
+    <form id="createForm" class="card">
+      <h2>Create split bill</h2>
+      <label>Title<input id="fTitle" required maxlength="120" placeholder="Dinner in Pemalang"></label>
+      <div class="row">
+        <label>Category
+          <select id="fCategory"><option>Food</option><option>Trip</option><option>Rent</option><option>Utilities</option><option>Other</option></select>
+        </label>
+        <label>Total (π)<input id="fTotal" required type="number" min="0.0000001" step="any" placeholder="12.5"></label>
+      </div>
+      <fieldset>
+        <legend>Split method</legend>
+        <label class="radio"><input type="radio" name="mode" value="equal" checked> Equal split</label>
+        <label class="radio"><input type="radio" name="mode" value="custom"> Custom amounts</label>
+      </fieldset>
+      <label>Participants (Pi usernames, one per line)
+        <textarea id="fParticipants" rows="4" placeholder="@alice&#10;@bob&#10;@carol" required></textarea>
+        <small id="customHint" class="hidden">Custom mode: write <code>@username amount</code> per line. Amounts must add up to the total.</small>
+      </label>
+      <button class="btn btn-primary btn-block" type="submit">Create bill &amp; get share link</button>
+      <p class="fineprint">PiSplit only records who owes what. Funds move directly through the Pi SDK — PiSplit never holds your Pi.</p>
+    </form>
+
+    <section class="card">
+      <h2>Your bills</h2>
+      <div id="billList" class="bill-list"><p class="muted">Loading…</p></div>
+    </section>
+  </section>
+
+  <section id="billDetail" class="card hidden"></section>
+
+  <section class="how">
+    <article class="card"><h3>1. Create</h3><p>Add the total in Pi and your friends' Pi usernames. Equal or custom shares.</p></article>
+    <article class="card"><h3>2. Share</h3><p>Send the unique bill link. Everyone sees exactly what they owe.</p></article>
+    <article class="card"><h3>3. Pay in Pi</h3><p>One tap opens Pi payment. Status flips to Paid with payment ID and txid recorded.</p></article>
+  </section>
+</main>
+
+<footer>
+  <span>PiSplit for the Pi ecosystem</span>
+  <nav><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a></nav>
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>
