@@ -1,0 +1,23 @@
+# Render Blueprint for PiSplit backend (Pi Next Hackathon).
+# Free web service; note: free tier disk is ephemeral, so data/db.json
+# resets on redeploy/restart. Fine for Sandbox judging; attach a
+# persistent disk (paid) or external DB before Mainnet if bills must persist.
+services:
+  - type: web
+    name: pisplit
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: PI_SANDBOX
+        value: "true"
+      - key: ALLOW_PREVIEW_API
+        value: "false"
+      - key: PI_API_KEY
+        sync: false
+      - key: PI_VALIDATION_KEY
+        sync: false
