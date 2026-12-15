@@ -1,0 +1,17 @@
+name = "pisplit"
+main = "worker.js"
+compatibility_date = "2026-12-15"
+workers_dev = true
+
+[vars]
+PI_SANDBOX = "true"
+ALLOW_PREVIEW_API = "false"
+PI_VALIDATION_KEY = "REPLACE_WITH_PI_VALIDATION_KEY_FROM_DEVCONSOLE"
+# PI_API_KEY: set as a secret, never commit it:
+#   npx wrangler secret put PI_API_KEY
+
+[[kv_namespaces]]
+binding = "DB"
+# Create once: npx wrangler kv namespace create pisplit-db
+# then paste the returned id here (or let the dashboard Git integration provision it).
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
